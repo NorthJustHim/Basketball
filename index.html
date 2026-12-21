@@ -225,12 +225,65 @@
                 <div class="text-[10px] uppercase tracking-wider text-zinc-500 font-bold">Budget</div>
                 <div class="font-display font-bold text-2xl text-amber-400" id="ui-cash">$5000</div>
             </div>
+            <button id="btn-trophies" type="button" class="bg-zinc-950 hover:bg-zinc-900 px-4 py-2 rounded-xl border border-amber-500/40 hover:border-amber-400 text-center min-w-[95px] transition-all cursor-pointer">
+                <div class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">🏆 Trophies</div>
+                <div class="font-display font-bold text-2xl text-white" id="ui-trophies">0</div>
+            </button>
+            <button id="btn-standings" type="button" class="bg-zinc-950 hover:bg-zinc-900 px-4 py-2 rounded-xl border border-blue-500/40 hover:border-blue-400 text-center min-w-[105px] transition-all cursor-pointer">
+                <div class="text-[10px] uppercase tracking-wider text-blue-400 font-bold">📊 Standings</div>
+                <div class="font-display font-bold text-sm text-white mt-1" id="ui-standings-leader">1st: --</div>
+            </button>
             <div class="bg-zinc-950 px-4 py-2 rounded-xl border border-zinc-800 text-center min-w-[90px]">
                 <div class="text-[10px] uppercase tracking-wider text-zinc-500 font-bold">Team OVR</div>
                 <div class="font-display font-bold text-2xl text-orange-400" id="ui-ovr">75</div>
             </div>
         </div>
     </header>
+
+    <!-- Standings Modal -->
+    <div id="standings-modal" class="hidden fixed inset-0 bg-zinc-950/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="bg-zinc-900 border-2 border-blue-500/60 rounded-2xl p-5 sm:p-6 max-w-2xl w-full shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+                <div>
+                    <h2 class="font-display font-bold text-2xl text-white">📊 LEAGUE STANDINGS</h2>
+                    <p class="text-xs text-zinc-400" id="standings-top-banner">1st Place Leader: --</p>
+                </div>
+                <button id="btn-close-standings" type="button" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-bold cursor-pointer">✕ Close</button>
+            </div>
+            <div class="overflow-x-auto max-h-[380px] overflow-y-auto rounded-xl border border-zinc-800 bg-zinc-950">
+                <table class="w-full text-left text-xs">
+                    <thead class="sticky top-0 bg-zinc-900 text-zinc-400 uppercase text-[10px] border-b border-zinc-800">
+                        <tr>
+                            <th class="py-2.5 px-3">#</th>
+                            <th class="py-2.5 px-3">Team</th>
+                            <th class="py-2.5 px-3 text-center">Conf</th>
+                            <th class="py-2.5 px-3 text-center">W</th>
+                            <th class="py-2.5 px-3 text-center">L</th>
+                            <th class="py-2.5 px-3 text-right">PCT</th>
+                        </tr>
+                    </thead>
+                    <tbody id="standings-tbody" class="divide-y divide-zinc-800/70"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trophies Modal -->
+    <div id="trophies-modal" class="hidden fixed inset-0 bg-zinc-950/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="bg-zinc-900 border-2 border-amber-500/60 rounded-2xl p-5 sm:p-6 max-w-md w-full shadow-2xl text-center">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="font-display font-bold text-2xl text-white">🏆 TROPHY CASE</h2>
+                <button id="btn-close-trophies" type="button" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-bold cursor-pointer">✕ Close</button>
+            </div>
+            <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 mb-4">
+                <div class="text-xs uppercase tracking-wider text-zinc-400 font-bold">NBA Championships Won</div>
+                <div class="font-display font-bold text-5xl text-amber-400 mt-1" id="trophy-count-display">0</div>
+            </div>
+            <div id="trophy-history-list" class="space-y-2 max-h-[200px] overflow-y-auto text-left text-xs">
+                <div class="text-zinc-500 italic text-center py-3">No championships yet. Win the NBA Finals to earn a trophy!</div>
+            </div>
+        </div>
+    </div>
 
     <!-- Main Game Container -->
     <main class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -342,7 +395,12 @@
                     <!-- Individual player OVR & contract upgrades -->
                 </div>
                 <div id="fa-market-section">
-                    <input id="fa-search" type="text" placeholder="Search 534 players or team (e.g. LAL, BOS)..." class="w-full mb-2 px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-700 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500">
+                    <div class="flex items-center gap-1.5 mb-2">
+                        <input id="fa-search" type="text" placeholder="Search 534 players or team (e.g. LAL, BOS)..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-700 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500">
+                        <button id="btn-fa-all-time" type="button" aria-pressed="false" class="px-2.5 py-1.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 font-display font-bold text-[11px] uppercase shrink-0 transition-all cursor-pointer">
+                            All-Time
+                        </button>
+                    </div>
                     <div id="free-agent-list" class="flex flex-col gap-2 max-h-[160px] overflow-y-auto pr-1">
                         <!-- Populated via JS -->
                     </div>
@@ -554,7 +612,7 @@
             { id: "fa113", name: "Ulrich Chomche", pos: "C", ovr: 70, cost: 60, team: "TOR" },
             { id: "fa114", name: "DJ Carton", pos: "PG", ovr: 70, cost: 60, team: "TOR" },
             // --- All-Time Toronto Raptors Legends ---
-            { id: "fa115", name: "Vince Carter", pos: "SG", ovr: 95, cost: 455, team: "TOR" },
+            { id: "fa115", name: "Vince Carter", pos: "SG", ovr: 98, cost: 689, team: "TOR" },
             { id: "fa116", name: "Kyle Lowry", pos: "PG", ovr: 89, cost: 340, team: "TOR" },
             { id: "fa117", name: "Chris Bosh", pos: "PF", ovr: 90, cost: 360, team: "TOR" },
             { id: "fa118", name: "Tracy McGrady", pos: "SF", ovr: 93, cost: 425, team: "TOR" },
@@ -580,9 +638,19 @@
             { id: "fa138", name: "Hakeem Olajuwon", pos: "C", ovr: 84, cost: 215, team: "TOR" },
             { id: "fa139", name: "Kawhi Leonard", pos: "SF", ovr: 98, cost: 495, team: "TOR" },
             // --- 100 OVR Legends ---
-            { id: "fa140", name: "Michael Jordan", pos: "SG", ovr: 100, cost: 5000, team: "CHI" },
-            { id: "fa141", name: "Kobe Bryant", pos: "SG", ovr: 100, cost: 5000, team: "LAL" },
-            { id: "fa142", name: "LeBron James (Prime)", pos: "SF", ovr: 100, cost: 5000, team: "CLE" }
+            { id: "fa140", name: "Michael Jordan", pos: "SG", ovr: 100, cost: 10000, team: "CHI" },
+            { id: "fa141", name: "Kobe Bryant", pos: "SG", ovr: 100, cost: 10000, team: "LAL" },
+            { id: "fa142", name: "LeBron James (Prime)", pos: "SF", ovr: 100, cost: 10000, team: "CLE" },
+            { id: "fa143", name: "Jayson Tatum", pos: "SF", ovr: 96, cost: 470, team: "BOS" },
+            { id: "fa144", name: "Tyrese Haliburton", pos: "PG", ovr: 90, cost: 360, team: "IND" },
+            { id: "fa145", name: "Stephen Curry (Prime)", pos: "PG", ovr: 99, cost: 1000, team: "GSW" },
+            { id: "fa146", name: "LaMelo Ball (High School)", pos: "PG", ovr: 96, cost: 3528, team: "CHA" },
+            { id: "fa148", name: "Larry Bird", pos: "SF", ovr: 99, cost: 10000, team: "BOS" },
+            { id: "fa149", name: "Tim Duncan", pos: "PF", ovr: 100, cost: 9999, team: "SAS" },
+            { id: "fa150", name: "Kareem Abdul-Jabbar", pos: "C", ovr: 100, cost: 11000, team: "LAL" },
+            { id: "fa151", name: "Wilt Chamberlain", pos: "C", ovr: 100, cost: 20000, team: "LAL" },
+            { id: "fa152", name: "Magic Johnson", pos: "PG", ovr: 100, cost: 30000, team: "LAL" },
+            { id: "fa153", name: "Shaquille O'Neal", pos: "C", ovr: 100, cost: 10000, team: "LAL" }
         ];
 
         // --- Expand Free Agent Pool to all 534 Players ---
@@ -643,6 +711,7 @@
             myTeam: { name: "DYNASTY", icon: "🏀", color: "#f97316", conference: "east" },
             roster: [],
             upgrades: JSON.parse(JSON.stringify(UPGRADE_DEFS)),
+            trophies: [],
             currentOpp: OPPONENTS[0],
             isSimulating: false,
             inClutch: false,
@@ -903,12 +972,141 @@
         }
 
         // --- UI Rendering ---
+        const PLAYER_HEADSHOT_IDS = {
+            "Michael Jordan": "893",
+            "Kobe Bryant": "977",
+            "Larry Bird": "1449",
+            "Tim Duncan": "1495",
+            "Kareem Abdul-Jabbar": "76003",
+            "Wilt Chamberlain": "76375",
+            "Magic Johnson": "77142",
+            "Shaquille O'Neal": "406",
+            "LeBron James": "2544",
+            "LeBron James (Prime)": "2544",
+            "Stephen Curry": "201939",
+            "Stephen Curry (Prime)": "201939",
+            "Kevin Durant": "201142",
+            "Nikola Jokić": "203999",
+            "Luka Dončić": "1629029",
+            "Giannis Antetokounmpo": "203507",
+            "Shai Gilgeous-Alexander": "1628983",
+            "Victor Wembanyama": "1641705",
+            "Anthony Edwards": "1630162",
+            "Joel Embiid": "203954",
+            "Anthony Davis": "203076",
+            "Jalen Brunson": "1628973",
+            "Devin Booker": "1626164",
+            "Jaylen Brown": "1627759",
+            "Donovan Mitchell": "1628378",
+            "Jayson Tatum": "1628369",
+            "Tyrese Haliburton": "1630169",
+            "Kawhi Leonard": "202695",
+            "Ja Morant": "1629630",
+            "Damian Lillard": "203081",
+            "Bam Adebayo": "1628389",
+            "Paolo Banchero": "1631094",
+            "Cade Cunningham": "1630595",
+            "Chet Holmgren": "1631096",
+            "LaMelo Ball": "1630163",
+            "LaMelo Ball (High School)": "1630163",
+            "Lauri Markkanen": "1628374",
+            "Evan Mobley": "1630596",
+            "Scottie Barnes": "1630567",
+            "Jarrett Allen": "1628386",
+            "Desmond Bane": "1630217",
+            "Rudy Gobert": "203497",
+            "James Harden": "201935",
+            "Jaren Jackson Jr.": "1628991",
+            "Jamal Murray": "1627750",
+            "DeMar DeRozan": "201942",
+            "Mikal Bridges": "1628969",
+            "OG Anunoby": "1628384",
+            "Julius Randle": "203944",
+            "Vince Carter": "1713",
+            "Tracy McGrady": "1503",
+            "Chris Bosh": "2547",
+            "Kyle Lowry": "200768",
+            "Pascal Siakam": "1627783",
+            "Fred VanVleet": "1627832",
+            "Immanuel Quickley": "1630193",
+            "RJ Barrett": "1629628",
+            "Gradey Dick": "1641711",
+            "Jakob Poeltl": "1627751",
+            "Hakeem Olajuwon": "165",
+            "Precious Achiuwa": "1630173",
+            "Steven Adams": "203500",
+            "Santi Aldama": "1630583",
+            "Nickeil Alexander-Walker": "1629638",
+            "Grayson Allen": "1628960",
+            "Jose Alvarado": "1630631",
+            "Kyle Anderson": "203937",
+            "Deni Avdija": "1630166",
+            "Deandre Ayton": "1629028",
+            "Marvin Bagley III": "1628963",
+            "Mo Bamba": "1628964",
+            "Dominick Barlow": "1631230",
+            "Harrison Barnes": "203084",
+            "Charles Bassey": "1629646",
+            "Bradley Beal": "203078",
+            "Saddiq Bey": "1630180",
+            "Goga Bitadze": "1629048",
+            "Anthony Black": "1641710",
+            "Bogdan Bogdanović": "203992",
+            "Miles Bridges": "1628970",
+            "Dillon Brooks": "1628415",
+            "Bruce Brown": "1628971",
+            "Thomas Bryant": "1628418",
+            "Wendell Carter Jr.": "1628976",
+            "Alex Caruso": "1627936",
+            "Clint Capela": "203991",
+            "Jae Crowder": "203109",
+            "Seth Curry": "203552",
+            "Jalen Duren": "1631105",
+            "Aaron Gordon": "203932",
+            "Draymond Green": "203110",
+            "Tyler Herro": "1629639",
+            "Jrue Holiday": "201950",
+            "Brook Lopez": "201572",
+            "Khris Middleton": "203114",
+            "Austin Reaves": "1630559",
+            "Kelly Olynyk": "203482",
+            "Ochai Agbaji": "1630534",
+            "Davion Mitchell": "1630558",
+            "Chris Boucher": "1628449",
+            "Garrett Temple": "202066",
+            "Bruno Fernando": "1628981"
+        };
+
+        function getPlayerAvatarHtml(player, sizeClass = 'w-6 h-6 text-[10px]') {
+            const parts = (player.name || '?').replace(/[^a-zA-Z\s]/g, '').trim().split(/\s+/);
+            const initials = parts.length >= 2
+                ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+                : (parts[0] || '?').slice(0, 2).toUpperCase();
+            const allTeams = [...CONFERENCES.east, ...CONFERENCES.west];
+            const foundTeam = allTeams.find(t => t.code === player.team);
+            const bg = foundTeam ? foundTeam.color : '#f97316';
+            const nbaId = PLAYER_HEADSHOT_IDS[player.name];
+
+            if (nbaId) {
+                const imgUrl = `https://cdn.nba.com/headshots/nba/latest/260x190/${nbaId}.png`;
+                return `<span class="relative inline-flex items-center justify-center ${sizeClass} rounded-full overflow-hidden font-display font-bold text-white border border-white/30 shrink-0 shadow-sm" style="background: linear-gradient(135deg, ${bg}, #18181b);"><img src="${imgUrl}" alt="${player.name}" class="w-full h-full object-cover object-top" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><span class="hidden w-full h-full items-center justify-center">${initials}</span></span>`;
+            }
+
+            return `<span class="inline-flex items-center justify-center ${sizeClass} rounded-full font-display font-bold text-white border border-white/25 shrink-0 shadow-sm" style="background: linear-gradient(135deg, ${bg}, #18181b);">${initials}</span>`;
+        }
+
         function updateUI() {
             document.getElementById('ui-my-team').textContent = state.myTeam.name;
             document.getElementById('ui-roster-count').textContent = state.roster.length;
             document.getElementById('ui-record').textContent = `${state.wins} - ${state.losses}`;
             document.getElementById('ui-game-num').innerHTML = `${Math.min(82, state.gameNum)}<span class="text-zinc-600 text-base">/82</span>`;
             document.getElementById('ui-cash').textContent = `$${state.cash}`;
+            document.getElementById('ui-trophies').textContent = state.trophies.length;
+            const standings = getLeagueStandings();
+            const leader = standings[0];
+            if (leader) {
+                document.getElementById('ui-standings-leader').textContent = `1st: ${leader.code || leader.name}`;
+            }
             document.getElementById('ui-ovr').textContent = getTeamOvr();
             document.getElementById('ui-stamina').textContent = `${state.stamina}%`;
             document.getElementById('ui-stamina').className = state.stamina > 65 ? 'text-emerald-400 font-semibold' : (state.stamina > 35 ? 'text-amber-400 font-semibold' : 'text-rose-400 font-semibold');
@@ -942,9 +1140,9 @@
                 const p = state.roster[i];
                 const pill = document.createElement('span');
                 pill.className = p
-                    ? 'px-2 py-0.5 rounded-md bg-orange-500/20 border border-orange-500/40 text-orange-300 text-[11px] font-bold'
+                    ? 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-orange-500/20 border border-orange-500/40 text-orange-300 text-[11px] font-bold'
                     : 'px-2 py-0.5 rounded-md bg-zinc-950 border border-zinc-800 text-zinc-600 text-[11px]';
-                pill.textContent = p ? `${p.pos} ${p.name} (${p.ovr})` : 'Empty';
+                pill.innerHTML = p ? `${getPlayerAvatarHtml(p, 'w-4 h-4 text-[8px]')}<span>${p.pos} ${p.name} (${p.ovr})</span>` : 'Empty';
                 slotsEl.appendChild(pill);
             }
 
@@ -959,11 +1157,14 @@
                 const row = document.createElement('div');
                 row.className = 'flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs';
                 row.innerHTML = `
-                    <div class="truncate">
-                        <span class="text-orange-400 font-bold">${p.pos}</span>
-                        <span class="text-white font-semibold">${p.name}</span>
-                        <span class="text-zinc-400 ml-1">OVR ${p.ovr}</span>
-                        <span class="text-emerald-400 ml-1">$${p.cost}</span>
+                    <div class="flex items-center gap-2 truncate">
+                        ${getPlayerAvatarHtml(p, 'w-6 h-6 text-[9px]')}
+                        <div class="truncate">
+                            <span class="text-orange-400 font-bold">${p.pos}</span>
+                            <span class="text-white font-semibold">${p.name}</span>
+                            <span class="text-zinc-400 ml-1">OVR ${p.ovr}</span>
+                            <span class="text-emerald-400 ml-1">$${p.cost}</span>
+                        </div>
                     </div>
                 `;
 
@@ -977,6 +1178,18 @@
                 btn.textContent = maxed ? 'MAX' : `+2 OVR ($${upgradeCost})`;
                 btn.onclick = () => upgradePlayer(idx, upgradeCost);
                 row.appendChild(btn);
+
+                const sellBtn = document.createElement('button');
+                sellBtn.className = `px-2 py-1 rounded-md font-display font-bold text-[11px] uppercase shrink-0 transition-all ${
+                    !state.isSimulating
+                        ? 'bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/50 text-rose-300 cursor-pointer'
+                        : 'bg-zinc-900 border border-zinc-800 text-zinc-600 cursor-not-allowed'
+                }`;
+                sellBtn.disabled = state.isSimulating;
+                sellBtn.textContent = `Sell ($${p.cost})`;
+                sellBtn.onclick = () => sellPlayer(idx);
+                row.appendChild(sellBtn);
+
                 upgradesEl.appendChild(row);
             });
 
@@ -998,10 +1211,18 @@
             const faCountEl = document.getElementById('ui-fa-count');
             const searchInput = document.getElementById('fa-search');
             const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+            const allTimeBtn = document.getElementById('btn-fa-all-time');
+            if (allTimeBtn) {
+                allTimeBtn.setAttribute('aria-pressed', faAllTimeOnly ? 'true' : 'false');
+                allTimeBtn.className = faAllTimeOnly
+                    ? 'px-2.5 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400 text-amber-300 font-display font-bold text-[11px] uppercase shrink-0 transition-all cursor-pointer'
+                    : 'px-2.5 py-1.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 font-display font-bold text-[11px] uppercase shrink-0 transition-all cursor-pointer';
+            }
             faEl.innerHTML = '';
 
             const available = FREE_AGENTS.filter(fa => {
                 if (state.roster.some(r => r.id === fa.id)) return false;
+                if (faAllTimeOnly && !isAllTimePlayer(fa)) return false;
                 if (!query) return true;
                 return fa.name.toLowerCase().includes(query) || fa.team.toLowerCase().includes(query) || fa.pos.toLowerCase().includes(query);
             });
@@ -1021,6 +1242,7 @@
                 btn.onclick = () => signFreeAgent(fa);
                 btn.innerHTML = `
                     <div class="flex items-center gap-1.5 flex-wrap">
+                        ${getPlayerAvatarHtml(fa, 'w-6 h-6 text-[9px]')}
                         <span class="text-orange-400 font-bold">${fa.pos}</span>
                         <span class="text-white font-semibold">${fa.name}</span>
                         <span class="px-1 py-0.5 rounded bg-zinc-800 text-[10px] text-zinc-300 font-bold">${fa.team}</span>
@@ -1065,6 +1287,16 @@
                 `Trained ${player.name}: OVR ${prevOvr} → ${player.ovr}, Contract $${prevCost} → $${player.cost} (-$${cost})`,
                 'win'
             );
+            updateUI();
+        }
+
+        function sellPlayer(index) {
+            const player = state.roster[index];
+            if (!player || state.isSimulating) return;
+
+            state.cash += player.cost;
+            state.roster.splice(index, 1);
+            addLog(`Sold ${player.pos} ${player.name} (${player.ovr} OVR) for $${player.cost}!`, 'clutch');
             updateUI();
         }
 
@@ -1115,7 +1347,7 @@
                     active ? 'bg-orange-500/20 border-orange-400 text-white' : 'bg-zinc-950 border-zinc-800 hover:border-zinc-600 text-zinc-200'
                 }`;
                 btn.onclick = () => toggleTradeSelection(selectedGiveIds, p.id);
-                btn.innerHTML = `<span>${active ? '✓ ' : ''}<b class="text-orange-400">${p.pos}</b> ${p.name}</span><span class="font-bold text-amber-400">$${p.cost}</span>`;
+                btn.innerHTML = `<span class="flex items-center gap-1.5">${active ? '✓ ' : ''}${getPlayerAvatarHtml(p, 'w-5 h-5 text-[9px]')}<b class="text-orange-400">${p.pos}</b> ${p.name}</span><span class="font-bold text-amber-400">$${p.cost}</span>`;
                 myEl.appendChild(btn);
             });
 
@@ -1132,7 +1364,7 @@
                     active ? 'bg-blue-500/20 border-blue-400 text-white' : 'bg-zinc-950 border-zinc-800 hover:border-zinc-600 text-zinc-200'
                 }`;
                 btn.onclick = () => toggleTradeSelection(selectedReceiveIds, p.id);
-                btn.innerHTML = `<span>${active ? '✓ ' : ''}<b class="text-blue-400">${p.pos}</b> ${p.name} <span class="text-[10px] text-zinc-500">(${p.team})</span></span><span class="font-bold text-emerald-400">$${p.cost}</span>`;
+                btn.innerHTML = `<span class="flex items-center gap-1.5">${active ? '✓ ' : ''}${getPlayerAvatarHtml(p, 'w-5 h-5 text-[9px]')}<b class="text-blue-400">${p.pos}</b> ${p.name} <span class="text-[10px] text-zinc-500">(${p.team})</span></span><span class="font-bold text-emerald-400">$${p.cost}</span>`;
                 otherEl.appendChild(btn);
             });
 
@@ -1603,6 +1835,12 @@
                 addLog(`PLAYOFFS (${roundName}): Defeated ${opp.name}!`, 'win');
                 if (playoffState.round === 3) {
                     playoffState.over = true;
+                    state.trophies.push({
+                        team: state.myTeam.name,
+                        record: `${state.wins}-${state.losses}`,
+                        opponent: opp.name
+                    });
+                    updateUI();
                     document.getElementById('playoff-round-title').textContent = "🏆 NBA CHAMPIONS! 🏆";
                     document.getElementById('playoff-status-text').textContent = `${state.myTeam.name} conquered all 4 rounds and won the Finals!`;
                     document.getElementById('btn-play-playoff-round').classList.add('hidden');
@@ -1646,9 +1884,96 @@
         }
 
         // --- Event Listeners ---
+        let faAllTimeOnly = false;
+        const ALL_TIME_PLAYER_IDS = new Set([
+            ...Array.from({ length: 25 }, (_, i) => `fa${115 + i}`), // All-Time Toronto Raptors Legends
+            ...Array.from({ length: 14 }, (_, i) => `fa${140 + i}`)  // 100 OVR & Special Era Legends
+        ]);
+        function isAllTimePlayer(player) {
+            return ALL_TIME_PLAYER_IDS.has(player.id) || /\((Prime|High School)\)/i.test(player.name);
+        }
+
         document.getElementById('fa-search').addEventListener('input', () => renderRosterAndFreeAgents());
+        document.getElementById('btn-fa-all-time').addEventListener('click', () => {
+            faAllTimeOnly = !faAllTimeOnly;
+            renderRosterAndFreeAgents();
+        });
         document.getElementById('btn-open-trade').addEventListener('click', openTradeModal);
         document.getElementById('btn-close-trade').addEventListener('click', () => document.getElementById('trade-modal').classList.add('hidden'));
+        document.getElementById('btn-trophies').addEventListener('click', () => {
+            document.getElementById('trophy-count-display').textContent = state.trophies.length;
+            const listEl = document.getElementById('trophy-history-list');
+            if (state.trophies.length === 0) {
+                listEl.innerHTML = '<div class="text-zinc-500 italic text-center py-3">No championships yet. Win the NBA Finals to earn a trophy!</div>';
+            } else {
+                listEl.innerHTML = state.trophies.map((t, i) => `
+                    <div class="flex items-center justify-between bg-zinc-950 border border-amber-500/30 rounded-lg px-3 py-2">
+                        <span class="font-bold text-amber-300">🏆 Title #${i + 1} — ${t.team}</span>
+                        <span class="text-zinc-400">${t.record} vs ${t.opponent}</span>
+                    </div>
+                `).join('');
+            }
+            document.getElementById('trophies-modal').classList.remove('hidden');
+        });
+        document.getElementById('btn-close-trophies').addEventListener('click', () => document.getElementById('trophies-modal').classList.add('hidden'));
+
+        function getLeagueStandings() {
+            const gamesPlayed = Math.min(82, Math.max(0, state.wins + state.losses));
+            const allTeams = [
+                ...CONFERENCES.east.map(t => ({ ...t, conf: 'EAST' })),
+                ...CONFERENCES.west.map(t => ({ ...t, conf: 'WEST' }))
+            ];
+
+            return allTeams.map((team, idx) => {
+                const isUser = team.name === state.myTeam.name;
+                if (isUser) {
+                    const pct = gamesPlayed > 0 ? state.wins / gamesPlayed : 0;
+                    return { ...team, wins: state.wins, losses: state.losses, pct, isUser: true };
+                }
+                // Deterministic-feeling rival records that scale smoothly with games played
+                const seed = ((idx * 17 + 11) % 35) / 100; // 0.35 to 0.69 baseline
+                const wins = Math.min(gamesPlayed, Math.round(gamesPlayed * seed));
+                const losses = Math.max(0, gamesPlayed - wins);
+                const pct = gamesPlayed > 0 ? wins / gamesPlayed : 0;
+                return { ...team, wins, losses, pct, isUser: false };
+            }).sort((a, b) => {
+                if (b.wins !== a.wins) return b.wins - a.wins;
+                if (a.losses !== b.losses) return a.losses - b.losses;
+                return a.name.localeCompare(b.name);
+            });
+        }
+
+        function renderStandingsModal() {
+            const standings = getLeagueStandings();
+            const leader = standings[0];
+            const banner = document.getElementById('standings-top-banner');
+            if (leader) {
+                banner.textContent = `1st Place: ${leader.icon} ${leader.name} (${leader.wins}W - ${leader.losses}L) • Most Wins: ${leader.name}`;
+            }
+
+            const tbody = document.getElementById('standings-tbody');
+            tbody.innerHTML = standings.map((t, idx) => {
+                const rank = idx + 1;
+                const rowClass = t.isUser ? 'bg-orange-500/15 text-white font-semibold' : 'text-zinc-200';
+                const badge = rank === 1 ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">1ST</span>' : '';
+                return `
+                    <tr class="${rowClass}">
+                        <td class="py-2 px-3 font-display font-bold text-zinc-400">${rank}</td>
+                        <td class="py-2 px-3">${t.icon} ${t.name}${badge}</td>
+                        <td class="py-2 px-3 text-center text-zinc-400">${t.conf}</td>
+                        <td class="py-2 px-3 text-center text-emerald-400 font-bold">${t.wins}</td>
+                        <td class="py-2 px-3 text-center text-rose-400 font-bold">${t.losses}</td>
+                        <td class="py-2 px-3 text-right font-mono text-zinc-300">${t.pct.toFixed(3)}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('btn-standings').addEventListener('click', () => {
+            renderStandingsModal();
+            document.getElementById('standings-modal').classList.remove('hidden');
+        });
+        document.getElementById('btn-close-standings').addEventListener('click', () => document.getElementById('standings-modal').classList.add('hidden'));
         document.getElementById('trade-search').addEventListener('input', renderTradeModal);
         document.getElementById('trade-cash-slider').addEventListener('input', renderTradeModal);
         document.getElementById('btn-execute-trade').addEventListener('click', executeTrade);
