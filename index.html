@@ -228,7 +228,7 @@
             </div>
             <button id="btn-trophies" type="button" class="bg-zinc-950 hover:bg-zinc-900 px-4 py-2 rounded-xl border border-amber-500/40 hover:border-amber-400 text-center min-w-[95px] transition-all cursor-pointer">
                 <div class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">🏆 Trophies</div>
-                <div class="font-display font-bold text-2xl text-white" id="ui-trophies">0</div>
+                <div class="font-display font-bold text-xl text-white min-h-[28px]" id="ui-trophies"></div>
             </button>
             <button id="btn-standings" type="button" class="bg-zinc-950 hover:bg-zinc-900 px-4 py-2 rounded-xl border border-blue-500/40 hover:border-blue-400 text-center min-w-[105px] transition-all cursor-pointer">
                 <div class="text-[10px] uppercase tracking-wider text-blue-400 font-bold">📊 Standings</div>
@@ -278,7 +278,7 @@
             </div>
             <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 mb-4">
                 <div class="text-xs uppercase tracking-wider text-zinc-400 font-bold">NBA Championships Won</div>
-                <div class="font-display font-bold text-5xl text-amber-400 mt-1" id="trophy-count-display">0</div>
+                <div class="font-display font-bold text-4xl text-amber-400 mt-1 min-h-[40px]" id="trophy-count-display"></div>
             </div>
             <div id="trophy-history-list" class="space-y-2 max-h-[200px] overflow-y-auto text-left text-xs">
                 <div class="text-zinc-500 italic text-center py-3">No championships yet. Win the NBA Finals to earn a trophy!</div>
@@ -495,7 +495,7 @@
             ]
         };
 
-        // --- Free Agent Pool (Start with 0 players, $500 budget) ---
+        // --- Free Agent Pool (Start with 0 players, $5000 budget) ---
         const FREE_AGENTS = [
             { id: "fa1", name: "Precious Achiuwa", pos: "PF", ovr: 76, cost: 95, team: "NYK" },
             { id: "fa2", name: "Darius Acuff Jr.", pos: "PG", ovr: 74, cost: 80, team: "FA" },
@@ -731,7 +731,6 @@
 
         function initCourtEntities() {
             players = [];
-            // 5 Home (Orange)
             for (let i = 0; i < 5; i++) {
                 players.push({
                     team: 'home',
@@ -743,7 +742,6 @@
                     num: i + 1
                 });
             }
-            // 5 Away (Current Opponent Color)
             for (let i = 0; i < 5; i++) {
                 players.push({
                     team: 'away',
@@ -798,7 +796,6 @@
             const w = canvas.width;
             const h = canvas.height;
 
-            // Hardwood planks gradient
             const grad = ctx.createLinearGradient(0, 0, w, 0);
             grad.addColorStop(0, '#b57b43');
             grad.addColorStop(0.5, '#d8a16a');
@@ -806,7 +803,6 @@
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, w, h);
 
-            // Subtle floor lines
             ctx.strokeStyle = 'rgba(0,0,0,0.06)';
             ctx.lineWidth = 1;
             for (let y = 0; y < h; y += 16) {
@@ -816,24 +812,20 @@
                 ctx.stroke();
             }
 
-            // Court boundary
             ctx.strokeStyle = 'rgba(255,255,255,0.85)';
             ctx.lineWidth = 3;
             const pad = w * 0.04;
             ctx.strokeRect(pad, pad * 0.7, w - pad * 2, h - pad * 1.4);
 
-            // Half-court line
             ctx.beginPath();
             ctx.moveTo(w / 2, pad * 0.7);
             ctx.lineTo(w / 2, h - pad * 0.7);
             ctx.stroke();
 
-            // Center circle
             ctx.beginPath();
             ctx.arc(w / 2, h / 2, h * 0.14, 0, Math.PI * 2);
             ctx.stroke();
 
-            // Paint areas (Left & Right)
             const paintW = w * 0.16;
             const paintH = h * 0.34;
             ctx.fillStyle = 'rgba(234, 88, 12, 0.75)';
@@ -844,7 +836,6 @@
             ctx.fillRect(w - pad - paintW, (h - paintH) / 2, paintW, paintH);
             ctx.strokeRect(w - pad - paintW, (h - paintH) / 2, paintW, paintH);
 
-            // 3-point arcs
             ctx.beginPath();
             ctx.arc(pad + w * 0.05, h / 2, h * 0.36, -Math.PI * 0.45, Math.PI * 0.45);
             ctx.stroke();
@@ -853,7 +844,6 @@
             ctx.arc(w - pad - w * 0.05, h / 2, h * 0.36, Math.PI * 0.55, Math.PI * 1.45);
             ctx.stroke();
 
-            // Hoops
             const hoopY = h / 2;
             ctx.strokeStyle = '#ef4444';
             ctx.lineWidth = 3;
@@ -865,32 +855,28 @@
             ctx.arc(w - pad - w * 0.05, hoopY, 9, 0, Math.PI * 2);
             ctx.stroke();
 
-            // Center Logo text
             ctx.fillStyle = 'rgba(255,255,255,0.22)';
             ctx.font = `bold ${Math.floor(h * 0.08)}px "Chakra Petch", sans-serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText("82-0", w / 2, h / 2);
 
-            // Update & Draw Players
             players.forEach(p => {
                 p.x += (p.tx - p.x) * 0.04;
                 p.y += (p.ty - p.y) * 0.04;
                 if (Math.random() < 0.015) {
-                    p.tx = p.team === 'home' ? 0.15 + Math.random() * 0.7 : 0.15 + Math.random() * 0.7;
+                    p.tx = 0.15 + Math.random() * 0.7;
                     p.ty = 0.15 + Math.random() * 0.7;
                 }
 
                 const px = p.x * w;
                 const py = p.y * h;
 
-                // Shadow
                 ctx.fillStyle = 'rgba(0,0,0,0.3)';
                 ctx.beginPath();
                 ctx.ellipse(px, py + 10, 10, 5, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Body
                 ctx.fillStyle = p.color;
                 ctx.strokeStyle = '#fff';
                 ctx.lineWidth = 2;
@@ -899,13 +885,11 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Number
                 ctx.fillStyle = '#fff';
                 ctx.font = `bold ${Math.max(8, Math.floor(h * 0.025))}px Inter, sans-serif`;
                 ctx.fillText(p.num, px, py + 1);
             });
 
-            // Update & Draw Ball
             if (ball.flying) {
                 ball.x += (ball.targetX - ball.x) * 0.12;
                 ball.y += (ball.targetY - ball.y) * 0.12;
@@ -925,7 +909,6 @@
             ctx.fill();
             ctx.stroke();
 
-            // Particles
             particles = particles.filter(pt => pt.life > 0);
             particles.forEach(pt => {
                 pt.x += pt.vx;
@@ -954,7 +937,6 @@
         }
 
         function getNextOpponent() {
-            // Difficulty scales smoothly across 82 games
             const idx = Math.min(OPPONENTS.length - 1, Math.floor((state.gameNum - 1) / 9));
             const base = OPPONENTS[idx];
             const scaling = Math.floor((state.gameNum - 1) * 0.12);
@@ -1102,7 +1084,7 @@
             document.getElementById('ui-record').textContent = `${state.wins} - ${state.losses}`;
             document.getElementById('ui-game-num').innerHTML = `${Math.min(82, state.gameNum)}<span class="text-zinc-600 text-base">/82</span>`;
             document.getElementById('ui-cash').textContent = `$${state.cash}`;
-            document.getElementById('ui-trophies').textContent = state.trophies.length;
+            document.getElementById('ui-trophies').textContent = state.trophies.length > 0 ? '🏆'.repeat(state.trophies.length) : '';
             const standings = getLeagueStandings();
             const leader = standings[0];
             if (leader) {
@@ -1124,7 +1106,6 @@
             document.getElementById('ui-progress-pct').textContent = `${pct}%`;
             document.getElementById('ui-progress-bar').style.width = `${pct}%`;
 
-            // Disable tip-off until at least 1 player is signed
             const busy = state.isSimulating || state.inClutch || state.seasonOver;
             document.getElementById('btn-play-game').disabled = busy || state.roster.length === 0;
             document.getElementById('btn-sim-5').disabled = busy || state.roster.length === 0;
@@ -1152,7 +1133,7 @@
             upgradesEl.innerHTML = '';
             state.roster.forEach((p, idx) => {
                 const maxed = p.ovr >= 100;
-                const upgradeCost = Math.max(120, Math.round(p.cost * 0.35));
+                const upgradeCost = getDiscountedCost(Math.max(120, Math.round(p.cost * 0.35)));
                 const canAfford = !maxed && state.cash >= upgradeCost && !state.isSimulating;
 
                 const row = document.createElement('div');
@@ -1231,10 +1212,10 @@
             if (faCountEl) faCountEl.textContent = available.length;
             marketLabel.innerHTML = `Free Agents (<span id="ui-fa-count">${available.length}</span>)`;
 
-            // Render up to 60 at a time for smooth UI scrolling while all 534 remain searchable
             available.slice(0, 60).forEach(fa => {
                 const full = state.roster.length >= 15;
-                const canAfford = state.cash >= fa.cost && !full && !state.isSimulating;
+                const displayCost = getDiscountedCost(fa.cost);
+                const canAfford = state.cash >= displayCost && !full && !state.isSimulating;
                 const btn = document.createElement('button');
                 btn.className = `w-full text-left p-2 rounded-lg border flex items-center justify-between text-xs transition-all ${
                     canAfford ? 'bg-zinc-950 border-zinc-700 hover:border-amber-500 cursor-pointer' : 'bg-zinc-950/40 border-zinc-800/50 opacity-50 cursor-not-allowed'
@@ -1249,7 +1230,7 @@
                         <span class="px-1 py-0.5 rounded bg-zinc-800 text-[10px] text-zinc-300 font-bold">${fa.team}</span>
                         <span class="text-zinc-400">OVR ${fa.ovr}</span>
                     </div>
-                    <div class="font-display font-bold text-amber-400 ml-2">$${fa.cost}</div>
+                    <div class="font-display font-bold text-amber-400 ml-2">$${displayCost}${discountMultiplier < 1 ? ' <span class="text-[10px] text-emerald-400">(-25%)</span>' : ''}</div>
                 `;
                 faEl.appendChild(btn);
             });
@@ -1263,10 +1244,11 @@
         }
 
         function signFreeAgent(fa) {
-            if (state.roster.length >= 15 || state.cash < fa.cost) return;
-            state.cash -= fa.cost;
+            const finalCost = getDiscountedCost(fa.cost);
+            if (state.roster.length >= 15 || state.cash < finalCost) return;
+            state.cash -= finalCost;
             state.roster.push({ ...fa });
-            addLog(`Signed ${fa.pos} ${fa.name} (${fa.ovr} OVR) for $${fa.cost}!`, 'win');
+            addLog(`Signed ${fa.pos} ${fa.name} (${fa.ovr} OVR) for $${finalCost}!`, 'win');
             if (state.roster.length === 15) {
                 addLog("Roster full! Remaining free agents joined other teams. The Trade button is now unlocked!", "clutch");
             }
@@ -1371,7 +1353,7 @@
 
             const SALARY_CAP_TOLERANCE = 150;
             const resultingRosterSize = state.roster.length - givePlayers.length + receivePlayers.length;
-            const cashAdjust = getTradeCashAdjustment(); // + means you send cash; - means you receive cash
+            const cashAdjust = getTradeCashAdjustment();
             const cashLabel = document.getElementById('trade-cash-label');
             if (cashLabel) {
                 if (cashAdjust > 0) {
@@ -1482,7 +1464,7 @@
             list.innerHTML = '';
 
             state.upgrades.forEach(u => {
-                const cost = Math.round(u.baseCost * Math.pow(1.38, u.level));
+                const cost = getDiscountedCost(Math.round(u.baseCost * Math.pow(1.38, u.level)));
                 const maxed = u.level >= u.max;
                 const canAfford = state.cash >= cost && !maxed && !state.isSimulating;
 
@@ -1534,7 +1516,6 @@
                 const container = document.getElementById('court-container');
                 const greenZone = document.getElementById('clutch-green-zone');
 
-                // Upgrade widens green zone
                 const clutchLv = state.upgrades.find(u => u.id === 'clutch').level;
                 const widthPct = Math.min(26, 12 + clutchLv * 2);
                 greenZone.style.left = `${50 - widthPct / 2}%`;
@@ -1628,10 +1609,9 @@
                 }
             }
 
-            // Close game triggers interactive clutch shot!
             let won = state.scoreHome > state.scoreAway;
             if (!fastSim && Math.abs(state.scoreHome - state.scoreAway) <= 5) {
-                state.scoreAway = state.scoreHome; // Tie it up for drama
+                state.scoreAway = state.scoreHome;
                 updateUI();
                 const clutchMade = await startClutchMinigame();
                 if (clutchMade) {
@@ -1647,7 +1627,6 @@
                 else state.scoreAway += 2;
             }
 
-            // Post-game processing
             const medLv = state.upgrades.find(u => u.id === 'medical').level;
             const drain = Math.max(2, 6 - Math.floor(medLv * 0.4));
             state.stamina = Math.max(15, state.stamina - drain);
@@ -1662,7 +1641,6 @@
                 addLog(`G${state.gameNum}: LOSS vs ${state.currentOpp.name} (${state.scoreHome}-${state.scoreAway})`, 'loss');
             }
 
-            // Milestone bonus: +$100 every 10 games played
             if (state.gameNum % 10 === 0) {
                 state.cash += 100;
                 addLog(`MILESTONE (Game ${state.gameNum}): +$100 bonus!`, 'clutch');
@@ -1752,7 +1730,7 @@
         let playoffState = {
             round: 0,
             opponents: [],
-            results: [], // 'win' | 'loss'
+            results: [],
             over: false
         };
 
@@ -1916,6 +1894,8 @@
 
         // --- Event Listeners ---
         let faAllTimeOnly = false;
+        let secretCodeUsed = false;
+        let discountMultiplier = 1; // 0.75 when MVPBASKET is redeemed (25% off)
         const ALL_TIME_PLAYER_IDS = new Set([
             ...Array.from({ length: 25 }, (_, i) => `fa${115 + i}`), // All-Time Toronto Raptors Legends
             ...Array.from({ length: 14 }, (_, i) => `fa${140 + i}`)  // 100 OVR & Special Era Legends
@@ -1924,7 +1904,32 @@
             return ALL_TIME_PLAYER_IDS.has(player.id) || /\((Prime|High School)\)/i.test(player.name);
         }
 
-        document.getElementById('fa-search').addEventListener('input', () => renderRosterAndFreeAgents());
+        function getDiscountedCost(cost) {
+            return Math.max(1, Math.round(cost * discountMultiplier));
+        }
+
+        document.getElementById('fa-search').addEventListener('input', (e) => {
+            const val = e.target.value.trim().toUpperCase();
+            if (val === 'MVPBASKET' && !secretCodeUsed) {
+                secretCodeUsed = true;
+                discountMultiplier = 0.75; // 25% off discount
+                state.cash += 10000;
+
+                const kobe = FREE_AGENTS.find(fa => fa.id === 'fa141');
+                const alreadyHasKobe = state.roster.some(r => r.id === 'fa141');
+                let kobeNote = '';
+                if (kobe && !alreadyHasKobe && state.roster.length < 15) {
+                    state.roster.push({ ...kobe });
+                    kobeNote = ' + Kobe Bryant (100 OVR) joined your roster';
+                }
+
+                addLog(`🎉 SECRET CODE "MVPBASKET" REDEEMED! +$10,000${kobeNote} + 25% OFF ALL PURCHASES!`, 'clutch');
+                e.target.value = '';
+                updateUI();
+                return;
+            }
+            renderRosterAndFreeAgents();
+        });
         document.getElementById('btn-fa-all-time').addEventListener('click', () => {
             faAllTimeOnly = !faAllTimeOnly;
             renderRosterAndFreeAgents();
@@ -1932,7 +1937,7 @@
         document.getElementById('btn-open-trade').addEventListener('click', openTradeModal);
         document.getElementById('btn-close-trade').addEventListener('click', () => document.getElementById('trade-modal').classList.add('hidden'));
         document.getElementById('btn-trophies').addEventListener('click', () => {
-            document.getElementById('trophy-count-display').textContent = state.trophies.length;
+            document.getElementById('trophy-count-display').textContent = state.trophies.length > 0 ? '🏆'.repeat(state.trophies.length) : '';
             const listEl = document.getElementById('trophy-history-list');
             if (state.trophies.length === 0) {
                 listEl.innerHTML = '<div class="text-zinc-500 italic text-center py-3">No championships yet. Win the NBA Finals to earn a trophy!</div>';
@@ -1961,8 +1966,7 @@
                     const pct = gamesPlayed > 0 ? state.wins / gamesPlayed : 0;
                     return { ...team, wins: state.wins, losses: state.losses, pct, isUser: true };
                 }
-                // Deterministic-feeling rival records that scale smoothly with games played
-                const seed = ((idx * 17 + 11) % 35) / 100; // 0.35 to 0.69 baseline
+                const seed = ((idx * 17 + 11) % 35) / 100;
                 const wins = Math.min(gamesPlayed, Math.round(gamesPlayed * seed));
                 const losses = Math.max(0, gamesPlayed - wins);
                 const pct = gamesPlayed > 0 ? wins / gamesPlayed : 0;
